@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Secret Love</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial;
+    color: white;
+    text-align: center;
+}
+
+/* 🔐 Login Page (Golden Gradient) */
+#loginPage {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(120deg, #f9d423, #ffcc33);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+input {
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: none;
+    margin-top: 10px;
+}
+
+button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #ff4e50;
+    color: white;
+    cursor: pointer;
+}
+
+/* ❤️ Main Website (Pink/Red Gradient) */
+#mainSite {
+    display: none;
+    background: linear-gradient(120deg, #ff4e50, #ff758c);
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* Message */
+#mainMsg {
+    margin-top: 10%;
+    padding: 20px;
+    font-size: 18px;
+}
+
+/* Reveal */
+.line {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: reveal 1s forwards;
+}
+
+@keyframes reveal {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Heart Rain */
+.rain-heart {
+    position: absolute;
+    top: -10px;
+    font-size: 18px;
+    animation: rain linear forwards;
+}
+
+@keyframes rain {
+    to { transform: translateY(100vh); opacity: 0; }
+}
+
+/* Heart Blast */
+.blast-heart {
+    position: absolute;
+    font-size: 20px;
+    animation: blast 1s ease-out forwards;
+}
+
+@keyframes blast {
+    to { transform: translate(var(--x), var(--y)); opacity: 0; }
+}
+
+/* Popup */
+#popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: rgba(0,0,0,0.9);
+    padding: 20px;
+    border-radius: 15px;
+    width: 80%;
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+#popup.show {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+#hint {
+    position: fixed;
+    bottom: 10px;
+    width: 100%;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage">
+    <h2>Enter Password 💖</h2>
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="checkPassword()">Unlock</button>
+</div>
+
+<!-- MAIN SITE -->
+<div id="mainSite">
+    <div id="mainMsg"></div>
+    <div id="popup"><span id="typedText"></span></div>
+    <div id="hint">👉 Tap anywhere</div>
+</div>
+
+<script>
+
+// 🔐 PASSWORD
+function checkPassword() {
+    if (document.getElementById("password").value === "mrs.Salunkhe") {
+        loginPage.style.display = "none";
+        mainSite.style.display = "block";
+        startSite();
+    } else {
+        alert("Wrong Password 😢");
+    }
+}
+
+// 🚀 START SITE
+function startSite() {
+
+    // 🌧️ Rain
+    setInterval(() => {
+        const h = document.createElement("div");
+        h.classList.add("rain-heart");
+        h.innerHTML = "❤️";
+        h.style.left = Math.random()*100 + "vw";
+        h.style.animationDuration = (Math.random()*3+2)+"s";
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),5000);
+    },200);
+
+    // 📝 Main Message
+    const lines = [
+    "Happy Birthday, my love ❤️",
+    "",
+    "Baby, there are three dates that are very special to me.",
+    "The first is 11th December 2025 — that’s the day we talked for the first time on chat.",
+    "The second is 1st January 2026 — I don’t even need to explain why that one is special.",
+    "And the last, and the most special of all, is 25th May — your birthday. I’ve been waiting for this day the most… my bubu’s birthday.",
+    "",
+    "Happiest birthday, bubu 🎂",
+    "I pray to God that all your dreams come true, and that I get to be a part of your life. Stay happy always.",
+    "",
+    "Happiest birthday, my girl ❤️"
+    ];
+
+    lines.forEach((line,i)=>{
+        const p=document.createElement("div");
+        p.classList.add("line");
+        p.style.animationDelay=(i*0.8)+"s";
+        p.innerHTML=line;
+        mainMsg.appendChild(p);
+    });
+
+    // 💬 Typing
+    const text = `Happy Birthday, my love ❤️
+
+On this special day, I just want to remind you how incredibly important you are to me...`;
+
+    let isTyping=false, done=false;
+    const typed = document.getElementById("typedText");
+    const popup = document.getElementById("popup");
+
+    function type(){
+        isTyping=true;
+        typed.innerHTML="";
+        let i=0;
+        function t(){
+            if(i<text.length){
+                typed.innerHTML+=text[i++];
+                setTimeout(t,20);
+            } else {
+                isTyping=false;
+                done=true;
+            }
+        }
+        t();
+    }
+
+    // 💥 Click
+    document.addEventListener("click",(e)=>{
+        if(isTyping) return;
+
+        // blast
+        for(let i=0;i<20;i++){
+            const h=document.createElement("div");
+            h.classList.add("blast-heart");
+            h.innerHTML="❤️";
+            h.style.left=e.clientX+"px";
+            h.style.top=e.clientY+"px";
+
+            const a=Math.random()*2*Math.PI;
+            const d=Math.random()*150;
+
+            h.style.setProperty("--x",Math.cos(a)*d+"px");
+            h.style.setProperty("--y",Math.sin(a)*d+"px");
+
+            document.body.appendChild(h);
+            setTimeout(()=>h.remove(),1000);
+        }
+
+        if(!done){
+            popup.classList.add("show");
+            type();
+        } else {
+            popup.classList.toggle("show");
+        }
+    });
+}
+
+</script>
+
+</body>
+</html>
